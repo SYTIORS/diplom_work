@@ -1,10 +1,15 @@
-<nav>
-    <div class="container">
-        <a href="/">Главная</a> |
-        <a href="/dashboard/">Мониторинг</a> |
-        <a href="/contractors/">Контрагенты</a> |
-        <a href="/requests/">Заявки</a> |
-        <a href="/reports/">Отчёты</a> |
-        <a href="/admin/">Админка</a>
+<nav class="navbar">
+    <div class="container navbar__inner">
+        <a class="navbar__brand" href="{% url 'home' %}">Diplom Project</a>
+
+        <div class="navbar__links">
+            <a href="{% url 'dashboard:index' %}">Мониторинг</a>
+            <a href="{% url 'contractors:list' %}">Контрагенты</a>
+            <a href="{% url 'requests:list' %}">Заявки</a>
+            <a href="{% url 'references:index' %}">Справочники</a>
+            <a href="{% url 'reports:index' %}">Отчёты</a>
+            <a href="{% url 'accounts:index' %}">Пользователи</a>
+            <a href="/admin/">Админка</a>
+        </div>
     </div>
 </nav>

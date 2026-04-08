@@ -1,3 +1,8 @@
-from django.shortcuts import render
+from django.views.generic import TemplateView
 
-# Create your views here.
+
+class AccountsIndexView(TemplateView):
+    template_name = "accounts/index.html"
+    extra_context = {
+        "page_title": "Пользователи и роли",
+    }

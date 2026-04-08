@@ -1,0 +1,134 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #1f2937;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1100px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.navbar {
+    background-color: #1f2937;
+    color: #ffffff;
+    padding: 16px 0;
+}
+
+.navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.navbar__brand {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.navbar__links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.navbar__links a {
+    opacity: 0.95;
+}
+
+.navbar__links a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+main.container {
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+}
+
+.page-header p {
+    margin: 0;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+.card-grid,
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card,
+.stat-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.card h2,
+.stat-card h2 {
+    margin-top: 0;
+}
+
+.card ul {
+    margin: 12px 0 0;
+    padding-left: 20px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+.button:hover {
+    background-color: #1d4ed8;
+}
+
+.stat-card__value {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.stat-card__label {
+    color: #4b5563;
+}
+
+.messages {
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background-color: #e5e7eb;
+}

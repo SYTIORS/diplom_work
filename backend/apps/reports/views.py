@@ -1,3 +1,8 @@
-from django.shortcuts import render
+from django.views.generic import TemplateView
 
-# Create your views here.
+
+class ReportsIndexView(TemplateView):
+    template_name = "reports/index.html"
+    extra_context = {
+        "page_title": "Отчёты",
+    }

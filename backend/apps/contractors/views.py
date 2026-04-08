@@ -1,3 +1,8 @@
-from django.shortcuts import render
+from django.views.generic import TemplateView
 
-# Create your views here.
+
+class ContractorListView(TemplateView):
+    template_name = "contractors/list.html"
+    extra_context = {
+        "page_title": "Контрагенты",
+    }

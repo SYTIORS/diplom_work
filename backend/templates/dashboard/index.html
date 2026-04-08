@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Мониторинг{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Мониторинг</h1>
+    <p>Сводная панель для контроля состояния заявок.</p>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card">
+        <div class="stat-card__value">0</div>
+        <div class="stat-card__label">Новые заявки</div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-card__value">0</div>
+        <div class="stat-card__label">В работе</div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-card__value">0</div>
+        <div class="stat-card__label">Закрытые</div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-card__value">0</div>
+        <div class="stat-card__label">Просроченные</div>
+    </article>
+</section>
+
+<section class="card">
+    <h2>Что будет дальше</h2>
+    <p>
+        После создания моделей и данных этот раздел будет показывать реальную статистику
+        по заявкам, исполнителям и контрагентам.
+    </p>
+</section>
+{% endblock %}

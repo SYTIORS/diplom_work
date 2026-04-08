@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Автоматизированная информационная система</h1>
+    <p>
+        Система предназначена для регистрации и мониторинга заявок от контрагентов.
+    </p>
+</section>
+
+<section class="card-grid">
+    <article class="card">
+        <h2>Мониторинг</h2>
+        <p>Сводная информация по новым, активным, закрытым и просроченным заявкам.</p>
+        <a class="button" href="{% url 'dashboard:index' %}">Открыть раздел</a>
+    </article>
+
+    <article class="card">
+        <h2>Контрагенты</h2>
+        <p>Реестр контрагентов, поиск, просмотр карточек и дальнейшее редактирование.</p>
+        <a class="button" href="{% url 'contractors:list' %}">Открыть раздел</a>
+    </article>
+
+    <article class="card">
+        <h2>Заявки</h2>
+        <p>Регистрация заявок, статусы, исполнители, дедлайны, история и комментарии.</p>
+        <a class="button" href="{% url 'requests:list' %}">Открыть раздел</a>
+    </article>
+
+    <article class="card">
+        <h2>Отчёты</h2>
+        <p>Подготовка отчётов по периодам, статусам, контрагентам и просроченным заявкам.</p>
+        <a class="button" href="{% url 'reports:index' %}">Открыть раздел</a>
+    </article>
+</section>
+{% endblock %}
