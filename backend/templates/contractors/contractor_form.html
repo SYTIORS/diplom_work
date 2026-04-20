@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block page_actions %}
+    <a class="btn btn-secondary" href="{% url 'contractors:list' %}">← К списку</a>
+{% endblock %}
+
+{% block content %}
+<div class="section-intro">
+    <div>
+        <h2 class="section-title">{{ page_title }}</h2>
+        <p class="section-text">
+            Заполни основные данные по организации. Эти сведения будут использоваться
+            при создании и обработке заявок.
+        </p>
+    </div>
+</div>
+
+<form method="post" class="form-card">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div class="form-errors">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <div class="form-grid form-grid--2">
+        {% for field in form %}
+            <div class="field {% if field.name == 'address' %}field--full{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="helptext">{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div class="field-error">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="form-actions">
+        <button class="btn" type="submit">Сохранить</button>
+        <a class="btn btn-secondary" href="{% url 'contractors:list' %}">Отмена</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пользователи системы</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .actions {
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+            color: #ffffff;
+            background: #1f6feb;
+            margin-right: 10px;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th,
+        table td {
+            border: 1px solid #dfe5eb;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table th {
+            background: #f8fafc;
+        }
+
+        .muted {
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Пользователи системы</h1>
+
+        <div class="actions">
+            <a href="{% url 'accounts:profile' %}" class="btn btn-secondary">Назад в профиль</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Логин</th>
+                    <th>Имя</th>
+                    <th>Email</th>
+                    <th>Роль</th>
+                    <th>Staff</th>
+                    <th>Superuser</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in users %}
+                    <tr>
+                        <td>{{ item.username }}</td>
+                        <td>
+                            {% if item.first_name or item.last_name %}
+                                {{ item.first_name }} {{ item.last_name }}
+                            {% else %}
+                                <span class="muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ item.email|default:"—" }}</td>
+                        <td>
+                            {% if item.profile and item.profile.role %}
+                                {{ item.profile.role.name }}
+                            {% else %}
+                                <span class="muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td>{% if item.is_staff %}Да{% else %}Нет{% endif %}</td>
+                        <td>{% if item.is_superuser %}Да{% else %}Нет{% endif %}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6">Пользователи не найдены.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

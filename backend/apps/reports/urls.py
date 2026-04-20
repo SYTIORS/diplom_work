@@ -1,9 +1,9 @@
 from django.urls import path
 
-from apps.reports.views import ReportsIndexView
+from apps.reports.views import ReportListView
 
 app_name = "reports"
 
 urlpatterns = [
-    path("", ReportsIndexView.as_view(), name="index"),
+    path("", ReportListView.as_view(), name="list"),
 ]

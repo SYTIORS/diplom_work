@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная панель</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .top-actions {
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            border-radius: 6px;
+            color: #ffffff;
+            background: #1f6feb;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #374151;
+            min-height: 72px;
+        }
+
+        .muted {
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Главная панель системы</h1>
+        <div class="subtitle">
+            Текущая роль:
+            {% if role_code %}
+                <strong>{{ role_code }}</strong>
+            {% else %}
+                <strong>не определена</strong>
+            {% endif %}
+        </div>
+
+        <div class="top-actions">
+            <a href="{% url 'accounts:profile' %}" class="btn">Профиль</a>
+            <a href="{% url 'accounts:logout' %}" class="btn btn-secondary">Выйти</a>
+        </div>
+
+        <div class="grid">
+            {% for card in cards %}
+                {% if card.allowed %}
+                    <div class="card">
+                        <h2>{{ card.title }}</h2>
+                        <p>{{ card.description }}</p>
+                        <a href="{{ card.url }}" class="btn">Открыть</a>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <p class="muted" style="margin-top: 25px;">
+            Это временная рабочая стартовая страница. На этапе backend и frontend мы заменим её полноценным интерфейсом.
+        </p>
+    </div>
+</body>
+</html>

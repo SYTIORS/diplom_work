@@ -1,38 +1,67 @@
 {% extends "base.html" %}
 
-{% block title %}Главная страница{% endblock %}
+{% block page_actions %}
+    <a class="btn" href="{% url 'requests_app:create' %}">+ Новая заявка</a>
+    <a class="btn btn-secondary" href="{% url 'dashboard:index' %}">Открыть dashboard</a>
+{% endblock %}
 
 {% block content %}
-<section class="page-header">
-    <h1>Автоматизированная информационная система</h1>
-    <p>
-        Система предназначена для регистрации и мониторинга заявок от контрагентов.
-    </p>
-</section>
+<div class="home-hero">
+    <div class="home-hero__content">
+        <div class="home-hero__eyebrow">Автоматизированная информационная система</div>
+        <h2 class="home-hero__title">Регистрация и мониторинг заявок от контрагентов</h2>
+        <p class="home-hero__text">
+            Система позволяет работать с контрагентами, регистрировать заявки,
+            контролировать исполнение, отслеживать статусы, просрочку,
+            а также формировать аналитические отчёты.
+        </p>
 
-<section class="card-grid">
-    <article class="card">
-        <h2>Мониторинг</h2>
-        <p>Сводная информация по новым, активным, закрытым и просроченным заявкам.</p>
-        <a class="button" href="{% url 'dashboard:index' %}">Открыть раздел</a>
+        <div class="home-hero__actions">
+            <a class="btn" href="{% url 'requests_app:list' %}">Перейти к заявкам</a>
+            <a class="btn btn-secondary" href="{% url 'dashboard:index' %}">Открыть мониторинг</a>
+        </div>
+    </div>
+</div>
+
+<div class="home-modules-grid">
+    <article class="module-card">
+        <div class="module-card__title">Мониторинг</div>
+        <div class="module-card__text">
+            Сводная панель по новым, открытым, закрытым и просроченным заявкам.
+        </div>
+        <a class="table-link" href="{% url 'dashboard:index' %}">Открыть раздел</a>
     </article>
 
-    <article class="card">
-        <h2>Контрагенты</h2>
-        <p>Реестр контрагентов, поиск, просмотр карточек и дальнейшее редактирование.</p>
-        <a class="button" href="{% url 'contractors:list' %}">Открыть раздел</a>
+    <article class="module-card">
+        <div class="module-card__title">Заявки</div>
+        <div class="module-card__text">
+            Создание, изменение, назначение исполнителей, статусы и история обработки.
+        </div>
+        <a class="table-link" href="{% url 'requests_app:list' %}">Открыть раздел</a>
     </article>
 
-    <article class="card">
-        <h2>Заявки</h2>
-        <p>Регистрация заявок, статусы, исполнители, дедлайны, история и комментарии.</p>
-        <a class="button" href="{% url 'requests:list' %}">Открыть раздел</a>
+    <article class="module-card">
+        <div class="module-card__title">Контрагенты</div>
+        <div class="module-card__text">
+            Реестр организаций, карточки контрагентов и работа с их данными.
+        </div>
+        <a class="table-link" href="{% url 'contractors:list' %}">Открыть раздел</a>
     </article>
 
-    <article class="card">
-        <h2>Отчёты</h2>
-        <p>Подготовка отчётов по периодам, статусам, контрагентам и просроченным заявкам.</p>
-        <a class="button" href="{% url 'reports:index' %}">Открыть раздел</a>
+    <article class="module-card">
+        <div class="module-card__title">Справочники</div>
+        <div class="module-card__text">
+            Категории, приоритеты и статусы, используемые в бизнес-логике системы.
+        </div>
+        <a class="table-link" href="{% url 'references:category_list' %}">Открыть раздел</a>
     </article>
-</section>
+
+    <article class="module-card">
+        <div class="module-card__title">Отчёты</div>
+        <div class="module-card__text">
+            Отчёты по периодам, статусам, контрагентам, исполнителям и просрочке.
+        </div>
+        <a class="table-link" href="{% url 'reports:list' %}">Открыть раздел</a>
+    </article>
+</div>
 {% endblock %}

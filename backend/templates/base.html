@@ -1,29 +1,103 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        {% block title %}
-            {% if page_title %}{{ page_title }}{% else %}Дипломный проект{% endif %}
-        {% endblock %}
-    </title>
+    <title>{% block title %}{{ page_title|default:"Diplom Project" }}{% endblock %}</title>
 
-    {% load static %}
-
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+    <script src="{% static 'js/main.js' %}?v=2"></script>
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    {% include "includes/navbar.html" %}
+    <div class="app-shell" id="appShell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand">
+                <a href="{% url 'dashboard:index' %}" class="brand-link">
+                    <span class="brand-link__title">Diplom System</span>
+                    <span class="brand-link__subtitle">Мониторинг заявок</span>
+                </a>
+            </div>
 
-    <main class="container">
-        {% include "includes/messages.html" %}
+            <nav class="sidebar__nav">
+                <div class="sidebar__group">
+                    <div class="sidebar__group-title">Основное</div>
+                    <a href="{% url 'dashboard:index' %}" class="sidebar__link">Панель</a>
+                    <a href="{% url 'requests_app:list' %}" class="sidebar__link">Заявки</a>
+                    <a href="{% url 'contractors:list' %}" class="sidebar__link">Контрагенты</a>
+                    <a href="{% url 'reports:list' %}" class="sidebar__link">Отчёты</a>
+                </div>
 
-        {% block content %}
-        {% endblock %}
-    </main>
+                <div class="sidebar__group">
+                    <div class="sidebar__group-title">Справочники</div>
+                    <a href="{% url 'references:category_list' %}" class="sidebar__link">Категории</a>
+                    <a href="{% url 'references:priority_list' %}" class="sidebar__link">Приоритеты</a>
+                    <a href="{% url 'references:status_list' %}" class="sidebar__link">Статусы</a>
+                </div>
+
+                <div class="sidebar__group">
+                    <div class="sidebar__group-title">Система</div>
+                    <a href="/admin/" class="sidebar__link">Админ-панель</a>
+                </div>
+            </nav>
+        </aside>
+
+        <div class="layout">
+            <header class="topbar">
+                <div class="topbar__left">
+                    <button class="icon-btn" id="sidebarToggle" type="button" aria-label="Переключить меню">
+                        ☰
+                    </button>
+                    <div>
+                        <div class="topbar__title">{{ page_title|default:"Информационная система" }}</div>
+                        <div class="topbar__subtitle">Система регистрации и мониторинга заявок</div>
+                    </div>
+                </div>
+
+                <div class="topbar__right">
+                    {% if user.is_authenticated %}
+                        <div class="user-box">
+                            <div class="user-box__name">{{ user.get_username }}</div>
+                            <div class="user-box__role">Пользователь системы</div>
+                        </div>
+                    {% else %}
+                        <div class="user-box">
+                            <div class="user-box__name">Гость</div>
+                            <div class="user-box__role">Не авторизован</div>
+                        </div>
+                    {% endif %}
+                </div>
+            </header>
+
+            <main class="page-content">
+                {% if messages %}
+                    <div class="messages">
+                        {% for message in messages %}
+                            <div class="message message--{{ message.tags }}">
+                                <span>{{ message }}</span>
+                                <button class="message__close" type="button" aria-label="Закрыть">×</button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <section class="page-header">
+                    <div>
+                        <h1 class="page-title">{{ page_title|default:"Страница" }}</h1>
+                    </div>
+
+                    <div class="page-header__actions">
+                        {% block page_actions %}{% endblock %}
+                    </div>
+                </section>
+
+                <section class="content-card">
+                    {% block content %}{% endblock %}
+                </section>
+            </main>
+        </div>
+    </div>
 
     <script src="{% static 'js/main.js' %}"></script>
     {% block extra_js %}{% endblock %}

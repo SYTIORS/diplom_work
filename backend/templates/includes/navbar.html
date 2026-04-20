@@ -3,12 +3,12 @@
         <a class="navbar__brand" href="{% url 'home' %}">Diplom Project</a>
 
         <div class="navbar__links">
-            <a href="{% url 'dashboard:index' %}">Мониторинг</a>
-            <a href="{% url 'contractors:list' %}">Контрагенты</a>
-            <a href="{% url 'requests:list' %}">Заявки</a>
+            <a href="{% url 'dashboard:home' %}">Мониторинг</a>
+            <a href="{% url 'contractors:contractor_list' %}">Контрагенты</a>
+            <a href="{% url 'requests_app:request_list' %}">Заявки</a>
             <a href="{% url 'references:index' %}">Справочники</a>
-            <a href="{% url 'reports:index' %}">Отчёты</a>
-            <a href="{% url 'accounts:index' %}">Пользователи</a>
+            <a href="{% url 'reports:home' %}">Отчёты</a>
+            <a href="{% url 'accounts:profile' %}">Профиль</a>
             <a href="/admin/">Админка</a>
         </div>
     </div>

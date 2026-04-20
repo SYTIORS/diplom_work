@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block page_actions %}
+    {% if perms.contractors.add_contractor %}
+        <a class="btn" href="{% url 'contractors:create' %}">+ Добавить контрагента</a>
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="section-intro">
+    <div>
+        <h2 class="section-title">Реестр контрагентов</h2>
+        <p class="section-text">
+            Здесь отображаются все организации, с которыми работает система.
+            Можно выполнять поиск, фильтрацию и переход в карточку контрагента.
+        </p>
+    </div>
+</div>
+
+<form method="get" class="filters-panel">
+    {% if filter_form.non_field_errors %}
+        <div class="alert alert-danger">
+            {{ filter_form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <div class="field">
+        <label for="id_q">Поиск</label>
+        <input
+            id="id_q"
+            type="text"
+            name="q"
+            placeholder="Компания, код, ИНН, email..."
+            value="{{ request.GET.q|default:'' }}"
+        >
+    </div>
+
+    <div class="field">
+        <label for="id_is_active">Статус активности</label>
+        <select id="id_is_active" name="is_active">
+            <option value="" {% if not request.GET.is_active %}selected{% endif %}>Все</option>
+            <option value="1" {% if request.GET.is_active == "1" %}selected{% endif %}>Только активные</option>
+            <option value="0" {% if request.GET.is_active == "0" %}selected{% endif %}>Только неактивные</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="id_date_from">Дата с</label>
+        <input
+            id="id_date_from"
+            type="date"
+            name="date_from"
+            value="{{ request.GET.date_from|default:'' }}"
+        >
+    </div>
+
+    <div class="field">
+        <label for="id_date_to">Дата по</label>
+        <input
+            id="id_date_to"
+            type="date"
+            name="date_to"
+            value="{{ request.GET.date_to|default:'' }}"
+        >
+    </div>
+
+    <div class="filters-panel__actions">
+        <button class="btn" type="submit">Применить</button>
+        <a class="btn btn-secondary" href="{% url 'contractors:list' %}">Сбросить</a>
+    </div>
+</form>
+
+<div class="list-toolbar">
+    <div class="list-toolbar__info">
+        <strong>Найдено:</strong> {{ page_obj.paginator.count }}
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>
+                        <a href="{{ sort_urls.company_name }}">
+                            Компания {{ sort_indicators.company_name }}
+                        </a>
+                    </th>
+                    <th>
+                        <a href="{{ sort_urls.contractor_code }}">
+                            Код {{ sort_indicators.contractor_code }}
+                        </a>
+                    </th>
+                    <th>
+                        <a href="{{ sort_urls.tax_number }}">
+                            ИНН {{ sort_indicators.tax_number }}
+                        </a>
+                    </th>
+                    <th>
+                        <a href="{{ sort_urls.email }}">
+                            Email {{ sort_indicators.email }}
+                        </a>
+                    </th>
+                    <th>
+                        <a href="{{ sort_urls.phone }}">
+                            Телефон {{ sort_indicators.phone }}
+                        </a>
+                    </th>
+                    <th>
+                        <a href="{{ sort_urls.contact_person }}">
+                            Контактное лицо {{ sort_indicators.contact_person }}
+                        </a>
+                    </th>
+                    <th>
+                        <a href="{{ sort_urls.is_active }}">
+                            Статус {{ sort_indicators.is_active }}
+                        </a>
+                    </th>
+                    <th>
+                        <a href="{{ sort_urls.created_at }}">
+                            Дата создания {{ sort_indicators.created_at }}
+                        </a>
+                    </th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for contractor in contractors %}
+                    <tr>
+                        <td>{{ contractor.id }}</td>
+                        <td>
+                            <div class="table-main">{{ contractor.company_name }}</div>
+                        </td>
+                        <td>{{ contractor.contractor_code }}</td>
+                        <td>{{ contractor.tax_number }}</td>
+                        <td>{{ contractor.email|default:"—" }}</td>
+                        <td>{{ contractor.phone|default:"—" }}</td>
+                        <td>{{ contractor.contact_person|default:"—" }}</td>
+                        <td>
+                            {% if contractor.is_active %}
+                                <span class="badge badge--success">Активен</span>
+                            {% else %}
+                                <span class="badge badge--danger">Неактивен</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ contractor.created_at|date:"d.m.Y H:i" }}</td>
+                        <td>
+                            <div class="table-actions">
+                                <a class="table-link" href="{% url 'contractors:detail' contractor.pk %}">Открыть</a>
+                                {% if perms.contractors.change_contractor %}
+                                    <a class="table-link" href="{% url 'contractors:edit' contractor.pk %}">Редактировать</a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="10">
+                            <div class="empty-state empty-state--inline">
+                                <div class="empty-state__title">Контрагенты не найдены</div>
+                                <div class="empty-state__text">
+                                    Попробуй изменить параметры поиска или добавь нового контрагента.
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if is_paginated %}
+<nav aria-label="Пагинация контрагентов">
+    <ul class="pagination">
+
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1{% if query_string %}&{{ query_string }}{% endif %}">
+                    Первая
+                </a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if query_string %}&{{ query_string }}{% endif %}">
+                    Назад
+                </a>
+            </li>
+        {% endif %}
+
+        <li class="page-item active">
+            <span class="page-link">
+                Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+            </span>
+        </li>
+
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if query_string %}&{{ query_string }}{% endif %}">
+                    Вперёд
+                </a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if query_string %}&{{ query_string }}{% endif %}">
+                    Последняя
+                </a>
+            </li>
+        {% endif %}
+
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

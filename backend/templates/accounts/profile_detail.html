@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль пользователя</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        h2 {
+            margin-top: 35px;
+            font-size: 22px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th,
+        table td {
+            border: 1px solid #dfe5eb;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table th {
+            width: 300px;
+            background: #f8fafc;
+        }
+
+        .actions {
+            margin-top: 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            border-radius: 6px;
+            color: #ffffff;
+            background: #1f6feb;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-dark {
+            background: #343a40;
+        }
+
+        .text-muted {
+            color: #6b7280;
+        }
+
+        .yes {
+            color: #0f7b0f;
+            font-weight: bold;
+        }
+
+        .no {
+            color: #b00020;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Профиль пользователя</h1>
+
+        <table>
+            <tr>
+                <th>Логин</th>
+                <td>{{ user_obj.username }}</td>
+            </tr>
+            <tr>
+                <th>Имя</th>
+                <td>{{ user_obj.first_name|default:"—" }}</td>
+            </tr>
+            <tr>
+                <th>Фамилия</th>
+                <td>{{ user_obj.last_name|default:"—" }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ user_obj.email|default:"—" }}</td>
+            </tr>
+            <tr>
+                <th>Является суперпользователем</th>
+                <td>
+                    {% if user_obj.is_superuser %}
+                        Да
+                    {% else %}
+                        Нет
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th>Является сотрудником admin</th>
+                <td>
+                    {% if user_obj.is_staff %}
+                        Да
+                    {% else %}
+                        Нет
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th>Роль в системе</th>
+                <td>
+                    {% if profile and profile.role %}
+                        {{ profile.role.name }}
+                        {% if role_code %}
+                            <span class="text-muted">({{ role_code }})</span>
+                        {% endif %}
+                    {% else %}
+                        <span class="text-muted">Роль не назначена</span>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+
+        <div class="actions">
+            <a href="{% url 'accounts:profile_edit' %}" class="btn">Редактировать</a>
+            <a href="{% url 'accounts:users_list' %}" class="btn btn-dark">Список пользователей</a>
+            <a href="{% url 'accounts:logout' %}" class="btn btn-secondary">Выйти</a>
+        </div>
+
+        <h2>Права текущего пользователя</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Действие</th>
+                    <th>Разрешено</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for permission_name, permission_value in permissions_map.items %}
+                    <tr>
+                        <td>{{ permission_name }}</td>
+                        <td>
+                            {% if permission_value %}
+                                <span class="yes">Да</span>
+                            {% else %}
+                                <span class="no">Нет</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

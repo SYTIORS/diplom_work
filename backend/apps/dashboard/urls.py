@@ -1,9 +1,9 @@
 from django.urls import path
 
-from apps.dashboard.views import DashboardIndexView
+from apps.dashboard.views import DashboardView
 
 app_name = "dashboard"
 
 urlpatterns = [
-    path("", DashboardIndexView.as_view(), name="index"),
+    path("", DashboardView.as_view(), name="index"),
 ]

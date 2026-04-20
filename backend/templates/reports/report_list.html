@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+
+{% block page_actions %}
+    <a class="btn btn-secondary" href="{% url 'dashboard:index' %}">← К dashboard</a>
+{% endblock %}
+
+{% block content %}
+<div class="section-intro">
+    <div>
+        <h2 class="section-title">Отчёты по заявкам</h2>
+        <p class="section-text">
+            Формирование отчётов по периоду, статусу, приоритету, контрагенту,
+            исполнителю и просроченным заявкам.
+        </p>
+    </div>
+</div>
+
+<div class="report-layout">
+    <div class="card report-filters-card">
+        <h3>Фильтры отчёта</h3>
+
+        <form method="get" class="form-card form-card--compact">
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-grid form-grid--2">
+                {% for field in form %}
+                    <div class="field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <div class="field-error">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="form-actions">
+                <button class="btn" type="submit">Сформировать отчёт</button>
+                <a class="btn btn-secondary" href="{% url 'reports:list' %}">Сбросить</a>
+            </div>
+        </form>
+
+        <div class="report-meta">
+            <strong>Дата формирования:</strong> {{ generated_at }}
+        </div>
+    </div>
+
+    <div class="report-summary">
+        <div class="stats-grid stats-grid--compact">
+            <div class="stat-card">
+                <div class="stat-card__label">Всего</div>
+                <div class="stat-card__value">{{ total_count }}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card__label">Открытые</div>
+                <div class="stat-card__value">{{ open_count }}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card__label">Закрытые</div>
+                <div class="stat-card__value">{{ closed_count }}</div>
+            </div>
+
+            <div class="stat-card stat-card--warning">
+                <div class="stat-card__label">Просроченные</div>
+                <div class="stat-card__value">{{ overdue_count }}</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Сводка по статусам</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Статус</th>
+                                <th>Количество</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in by_status %}
+                                <tr>
+                                    <td>{{ item.status__name }}</td>
+                                    <td>{{ item.total }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="2">Нет данных.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Сводка по приоритетам</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Приоритет</th>
+                                <th>Количество</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in by_priority %}
+                                <tr>
+                                    <td>{{ item.priority__name }}</td>
+                                    <td>{{ item.total }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="2">Нет данных.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Сводка по контрагентам</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Контрагент</th>
+                                <th>Количество</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in by_contractor %}
+                                <tr>
+                                    <td>{{ item.contractor__company_name }}</td>
+                                    <td>{{ item.total }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="2">Нет данных.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Сводка по исполнителям</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Исполнитель</th>
+                                <th>Количество</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in by_assigned_to %}
+                                <tr>
+                                    <td>
+                                        {% if item.assigned_to__username %}
+                                            {{ item.assigned_to__username }}
+                                        {% else %}
+                                            <span class="muted-text">Не назначен</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ item.total }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="2">Нет данных.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Просроченные заявки</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Номер</th>
+                            <th>Заголовок</th>
+                            <th>Контрагент</th>
+                            <th>Дедлайн</th>
+                            <th>Ссылка</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in overdue_items %}
+                            <tr>
+                                <td>{{ item.registration_number }}</td>
+                                <td>{{ item.title }}</td>
+                                <td>{{ item.contractor.company_name }}</td>
+                                <td>{{ item.deadline }}</td>
+                                <td><a class="table-link" href="{% url 'requests_app:detail' item.pk %}">Открыть</a></td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5">Просроченных заявок нет.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Детализация отчёта</h3>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Номер</th>
+                            <th>Заголовок</th>
+                            <th>Контрагент</th>
+                            <th>Статус</th>
+                            <th>Приоритет</th>
+                            <th>Исполнитель</th>
+                            <th>Создана</th>
+                            <th>Дедлайн</th>
+                            <th>Ссылка</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in report_items %}
+                            <tr>
+                                <td>{{ item.registration_number }}</td>
+                                <td>{{ item.title }}</td>
+                                <td>{{ item.contractor.company_name }}</td>
+                                <td><span class="badge badge--info">{{ item.status.name }}</span></td>
+                                <td><span class="badge badge--warning-soft">{{ item.priority.name }}</span></td>
+                                <td>
+                                    {% if item.assigned_to %}
+                                        {{ item.assigned_to.username }}
+                                    {% else %}
+                                        <span class="muted-text">—</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ item.created_at }}</td>
+                                <td>
+                                    {% if item.deadline %}
+                                        {{ item.deadline }}
+                                    {% else %}
+                                        <span class="muted-text">—</span>
+                                    {% endif %}
+                                </td>
+                                <td><a class="table-link" href="{% url 'requests_app:detail' item.pk %}">Открыть</a></td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="9">Записи не найдены.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}">Назад</a>
+                {% endif %}
+
+                <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+
+                {% if page_obj.has_next %}
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">Вперёд</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отчёты</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            margin-right: 10px;
+            text-decoration: none;
+            border-radius: 6px;
+            color: #ffffff;
+            background: #1f6feb;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        ul {
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Раздел отчётов</h1>
+
+        <p>Это временная стартовая страница отчётного блока. Реальные отчёты реализуем на этапе backend.</p>
+
+        <ul>
+            <li>Отчёт по заявкам за период</li>
+            <li>Отчёт по статусам</li>
+            <li>Отчёт по контрагентам</li>
+            <li>Отчёт по просроченным заявкам</li>
+        </ul>
+
+        <div style="margin-top: 25px;">
+            <a href="{% url 'dashboard:home' %}" class="btn">На главную</a>
+            <a href="{% url 'accounts:profile' %}" class="btn btn-secondary">В профиль</a>
+        </div>
+    </div>
+</body>
+</html>

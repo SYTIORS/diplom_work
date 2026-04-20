@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block page_actions %}
+    {% if perms.requests_app.change_request %}
+        <a class="btn" href="{% url 'requests_app:edit' request_obj.pk %}">Редактировать</a>
+    {% endif %}
+    <a class="btn btn-secondary" href="{% url 'requests_app:list' %}">← Назад к списку</a>
+{% endblock %}
+
+{% block content %}
+<div class="section-intro">
+    <div>
+        <h2 class="section-title">Карточка заявки</h2>
+        <p class="section-text">
+            Полная информация по заявке, а также инструменты для изменения статуса,
+            назначения исполнителя, добавления комментариев и просмотра истории.
+        </p>
+    </div>
+</div>
+
+<div class="request-hero">
+    <div class="request-hero__main">
+        <div class="request-code">{{ request_obj.registration_number }}</div>
+        <h3 class="request-hero__title">{{ request_obj.title }}</h3>
+        <p class="request-hero__text">{{ request_obj.description }}</p>
+    </div>
+
+    <div class="request-hero__badges">
+        <span class="badge badge--info badge--lg">{{ request_obj.status.name }}</span>
+        <span class="badge badge--warning-soft badge--lg">{{ request_obj.priority.name }}</span>
+    </div>
+</div>
+
+<div class="detail-grid">
+    <div class="detail-card">
+        <h3 class="detail-card__title">Основные данные</h3>
+
+        <div class="detail-list">
+            <div class="detail-list__item">
+                <span class="detail-list__label">Контрагент</span>
+                <span class="detail-list__value">{{ request_obj.contractor.company_name }}</span>
+            </div>
+            <div class="detail-list__item">
+                <span class="detail-list__label">Категория</span>
+                <span class="detail-list__value">{{ request_obj.category.name }}</span>
+            </div>
+            <div class="detail-list__item">
+                <span class="detail-list__label">Приоритет</span>
+                <span class="detail-list__value">{{ request_obj.priority.name }}</span>
+            </div>
+            <div class="detail-list__item">
+                <span class="detail-list__label">Статус</span>
+                <span class="detail-list__value">{{ request_obj.status.name }}</span>
+            </div>
+            <div class="detail-list__item">
+                <span class="detail-list__label">Создал</span>
+                <span class="detail-list__value">{{ request_obj.created_by.username }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-card">
+        <h3 class="detail-card__title">Контроль исполнения</h3>
+
+        <div class="detail-list">
+            <div class="detail-list__item">
+                <span class="detail-list__label">Исполнитель</span>
+                <span class="detail-list__value">
+                    {% if request_obj.assigned_to %}
+                        {{ request_obj.assigned_to.username }}
+                    {% else %}
+                        Не назначен
+                    {% endif %}
+                </span>
+            </div>
+            <div class="detail-list__item">
+                <span class="detail-list__label">Срок исполнения</span>
+                <span class="detail-list__value">
+                    {% if request_obj.deadline %}
+                        {{ request_obj.deadline }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </span>
+            </div>
+            <div class="detail-list__item">
+                <span class="detail-list__label">Создана</span>
+                <span class="detail-list__value">{{ request_obj.created_at }}</span>
+            </div>
+            <div class="detail-list__item">
+                <span class="detail-list__label">Обновлена</span>
+                <span class="detail-list__value">{{ request_obj.updated_at }}</span>
+            </div>
+            <div class="detail-list__item">
+                <span class="detail-list__label">Закрыта</span>
+                <span class="detail-list__value">
+                    {% if request_obj.closed_at %}
+                        {{ request_obj.closed_at }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="request-detail-grid">
+    {% if perms.requests_app.change_request %}
+        <div class="card">
+            <h3>Изменить статус</h3>
+            <p class="section-text request-block-text">
+                Используй этот блок для фиксации нового этапа обработки заявки.
+            </p>
+
+            <form method="post" action="{% url 'requests_app:change_status' request_obj.pk %}" class="form-card form-card--compact">
+                {% csrf_token %}
+                {% for field in status_form %}
+                    <div class="field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="field-error">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <div class="form-actions">
+                    <button class="btn" type="submit">Сменить статус</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Назначить исполнителя</h3>
+            <p class="section-text request-block-text">
+                Укажи ответственного пользователя для обработки заявки.
+            </p>
+
+            <form method="post" action="{% url 'requests_app:assign' request_obj.pk %}" class="form-card form-card--compact">
+                {% csrf_token %}
+                {% for field in assign_form %}
+                    <div class="field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="field-error">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <div class="form-actions">
+                    <button class="btn" type="submit">Сохранить исполнителя</button>
+                </div>
+            </form>
+        </div>
+    {% endif %}
+</div>
+
+{% if perms.requests_app.add_requestcomment %}
+    <div class="card">
+        <h3>Добавить комментарий</h3>
+        <p class="section-text request-block-text">
+            Комментарии используются для фиксации действий и обмена рабочей информацией.
+        </p>
+
+        <form method="post" action="{% url 'requests_app:add_comment' request_obj.pk %}" class="form-card form-card--compact">
+            {% csrf_token %}
+            {% for field in comment_form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="field-error">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <div class="form-actions">
+                <button class="btn" type="submit">Добавить комментарий</button>
+            </div>
+        </form>
+    </div>
+{% endif %}
+
+<div class="request-detail-grid request-detail-grid--stack">
+    <div class="card">
+        <h3>Комментарии</h3>
+
+        <div class="timeline">
+            {% for item in comments %}
+                <div class="timeline-item">
+                    <div class="timeline-item__dot"></div>
+                    <div class="timeline-item__content">
+                        <div class="timeline-item__meta">
+                            <strong>{{ item.author.username }}</strong>
+                            <span>{{ item.created_at }}</span>
+                        </div>
+                        <div class="timeline-item__text">{{ item.text }}</div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="empty-state empty-state--inline">
+                    <div class="empty-state__title">Комментариев пока нет</div>
+                    <div class="empty-state__text">
+                        Добавь первый комментарий для фиксации работы по заявке.
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>История изменений</h3>
+
+        <div class="timeline">
+            {% for item in history %}
+                <div class="timeline-item">
+                    <div class="timeline-item__dot timeline-item__dot--accent"></div>
+                    <div class="timeline-item__content">
+                        <div class="timeline-item__meta">
+                            <strong>{{ item.changed_by.username }}</strong>
+                            <span>{{ item.changed_at }}</span>
+                        </div>
+
+                        <div class="timeline-item__status">
+                            <span class="timeline-label">Статус:</span>
+                            <span>
+                                {% if item.old_status %}{{ item.old_status.name }}{% else %}—{% endif %}
+                                →
+                                {% if item.new_status %}{{ item.new_status.name }}{% else %}—{% endif %}
+                            </span>
+                        </div>
+
+                        <div class="timeline-item__text">{{ item.comment }}</div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="empty-state empty-state--inline">
+                    <div class="empty-state__title">История изменений пока пуста</div>
+                    <div class="empty-state__text">
+                        После изменения статуса, исполнителя или данных заявки история появится здесь.
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
